@@ -26,7 +26,7 @@ export const login = async (req, res) => {
         if (!existingUser) {
             return res.status(404).json({ message: "user not found" });
         }
-        const token = jwt.sign({ name: existingUser.name, email: existingUser.email }, "privateKey");
+        const token = jwt.sign({ name: existingUser.name, email: existingUser.email }, "privateKey", { expiresIn: '1m' });
 
         return res.status(200).json({ data: { email, token }, message: "user login successfully" });
     } catch (error) {
@@ -43,8 +43,11 @@ export const varifyToken = async (req, res) => {
         }
 
         const isvaified = jwt.verify(token, 'privateKey');
-
-        return res.status(200).json({ message: "user login successfully" });
+        if (!isvaified) {
+            return res.status(401).json({ message: "jwt expired" });
+        }
+        console.log(isvaified)
+        return res.status(200).json({ message: "token varified successfully" });
     } catch (error) {
         console.log("register error :", error)
         return res.status(500).json({ message: "something went wrong!" });

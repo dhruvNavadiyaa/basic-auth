@@ -22,6 +22,7 @@ export default function Auth() {
             }
         } catch (error) {
             console.log("checkUserAuth Error :", error);
+            navigate("/login")
         }
     };
 
