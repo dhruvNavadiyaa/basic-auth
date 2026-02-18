@@ -2,6 +2,7 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router";
+import { Toaster } from 'react-hot-toast';
 import Home from "./component/Home"
 import Login from "./component/Login"
 import Register from "./component/Register"
@@ -28,7 +29,12 @@ function App() {
       ]
     },
   ]);
-  return <RouterProvider router={routingArr} />
+  return (
+    <>
+      <Toaster />
+      <RouterProvider router={routingArr} />
+    </>
+  )
 }
 
 export default App
